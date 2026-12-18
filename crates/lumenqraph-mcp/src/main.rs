@@ -506,7 +506,8 @@ async fn handle_http_request(
     headers: HeaderMap,
     body: Body,
 ) -> Response {
-    let bytes = match axum::body::to_bytes(body, usize::MAX).await {
+    const MAX_MCP_BODY_BYTES: usize = 1024 * 1024;
+    let bytes = match axum::body::to_bytes(body, MAX_MCP_BODY_BYTES).await {
         Ok(bytes) => bytes,
         Err(_) => return (StatusCode::BAD_REQUEST, "invalid JSON-RPC body").into_response(),
     };
