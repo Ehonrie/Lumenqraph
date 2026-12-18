@@ -8,6 +8,7 @@ let tab = 'events';
 let healthTimer: NodeJS.Timeout | null = null;
 let mounts: Record<string, string> = {};
 let ifaceVersion: number | null = null;
+// Generation guard prevents stale requests from replacing newer contract or tab views.
 let tabLoadGeneration = 0;
 
 // Contract list, paged by `next_cursor`. Polling refreshes the first page
